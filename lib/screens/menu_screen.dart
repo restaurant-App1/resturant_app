@@ -2,6 +2,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:restorant/models/menu_of_product.dart';
+import 'package:restorant/models/product.dart';
+import 'package:restorant/providers/cart_provider.dart';
+import 'package:provider/provider.dart';
 
 class MenuScreen extends StatelessWidget {
   final int productId;
@@ -46,7 +49,13 @@ class MenuScreen extends StatelessWidget {
                       showDialog(
                         context: context,
                         builder: (context) => NumberSelectionDialog(
-                          productName: menu.name,
+                          product: Product(
+                            id: menu.cartId,
+                            name: menu.name,
+                            description: menu.description,
+                            price: menu.price,
+                            imageUrl: menu.imageUrl,
+                          ),
                         ),
                       );
                     },
@@ -75,9 +84,9 @@ class MenuScreen extends StatelessWidget {
 }
 
 class NumberSelectionDialog extends StatefulWidget {
-  final String productName;
+  final Product product;
 
-  const NumberSelectionDialog({super.key, required this.productName});
+  const NumberSelectionDialog({super.key, required this.product});
 
   @override
   _NumberSelectionDialogState createState() => _NumberSelectionDialogState();
@@ -105,7 +114,7 @@ class _NumberSelectionDialogState extends State<NumberSelectionDialog> {
           ),
         ],
       ),
-      content: Container(
+      content: SizedBox(
         width: double.maxFinite,
         height: 200, // Fixed height for the dialog
         child: Column(
@@ -151,10 +160,17 @@ class _NumberSelectionDialogState extends State<NumberSelectionDialog> {
                 // Handle the selected number
                 final selectedNumber =
                     _selectedIndex + 1; // Convert index to number
+                final cart = Provider.of<CartProvider>(
+                  context,
+                  listen: false,
+                );
+                for (var quantity = 0; quantity < selectedNumber; quantity++) {
+                  cart.addItem(widget.product);
+                }
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(
-                        'You selected $selectedNumber units of ${widget.productName}'),
+                        '$selectedNumber ${widget.product.name} added to cart'),
                   ),
                 );
 
