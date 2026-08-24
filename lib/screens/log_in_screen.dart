@@ -341,6 +341,8 @@
 //   }
 // }
 //////////////////////////////////////////////////////////////////////////////
+library;
+
 import 'package:flutter/material.dart';
 import 'package:restorant/screens/home_page_screen.dart';
 
@@ -695,14 +697,14 @@ class AdminScreen extends StatelessWidget {
         ),
       ),
       body: Container(
-        child: Column(
+        child: const Column(
           children: [
-            const SizedBox(
+            SizedBox(
               child: Divider(
                 color: Colors.grey,
               ),
             ),
-            const Text("Welcome, Admin! Here you can manage the app."),
+            Text("Welcome, Admin! Here you can manage the app."),
           ],
         ),
       ),
