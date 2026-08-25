@@ -176,13 +176,13 @@ class HomePageScreen extends StatelessWidget {
           const SizedBox(height: 10),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 10),
-            child: GestureDetector(
+            child: textfeld_button(
+              readOnly: true,
               onTap: () {
                 Navigator.of(context).push(
                   MaterialPageRoute(builder: (c) => const SearchScreen()),
                 );
               },
-              child: textfeld_button(),
             ),
           ),
           ...products.map((product) {

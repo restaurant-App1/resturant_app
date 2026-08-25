@@ -155,7 +155,7 @@ class ProductCard extends StatelessWidget {
                   height: 166.0,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(22),
-                    color: Colors.white,
+                    color: Color.fromARGB(255, 237, 237, 223),
                     boxShadow: [
                       BoxShadow(
                         offset: const Offset(0, 15),

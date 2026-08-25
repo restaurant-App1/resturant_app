@@ -50,6 +50,8 @@
 // }
 //////////////////////////////////////////////////////////////////////////////////
 import 'package:flutter/material.dart';
+import 'package:restorant/screens/CartScreen.dart';
+import 'package:restorant/screens/favourite_screen.dart';
 import 'package:restorant/screens/log_in_screen.dart'; // Import LoginScreen for logout
 
 class sitingnsWidget extends StatelessWidget {
@@ -96,18 +98,27 @@ class sitingnsWidget extends StatelessWidget {
             leading: const Icon(Icons.shopping_cart),
             title: const Text('My Cart'),
             onTap: () {
-              Navigator.pop(context);
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const CartScreen(),
+                ),
+              ); // Navigate to CartScreen
             },
           ),
           ListTile(
             leading: const Icon(Icons.favorite),
             title: const Text('Favorites'),
             onTap: () {
-              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const FavoritesScreen(),
+                ),
+              ); // Navigate to FavoritesScreen
             },
           ),
           const Divider(),
-          // 🌟 NEW: Logout Button
+          //  Logout Button
           ListTile(
             leading: const Icon(Icons.logout, color: Colors.red),
             title: const Text('Logout', style: TextStyle(color: Colors.red)),
