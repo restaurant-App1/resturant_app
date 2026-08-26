@@ -1,5 +1,3 @@
-// ignore_for_file: prefer_const_constructors
-
 import 'package:flutter/material.dart';
 import 'package:restorant/models/menu_of_product.dart';
 import 'package:restorant/models/product.dart';
@@ -8,12 +6,13 @@ import 'package:provider/provider.dart';
 import 'package:restorant/providers/favourite_provider.dart';
 
 class MenuScreen extends StatelessWidget {
-  final int productId;
-  const MenuScreen({super.key, required this.productId});
+  final String producttype;
+  const MenuScreen({super.key, required this.producttype});
 
   @override
   Widget build(BuildContext context) {
-    final filteredMenus = menus.where((menu) => menu.id == productId).toList();
+    final filteredMenus =
+        menus.where((menu) => menu.type == producttype).toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -52,11 +51,13 @@ class MenuScreen extends StatelessWidget {
                         context: context,
                         builder: (context) => NumberSelectionDialog(
                           product: Product(
-                            id: menu.cartId,
+                            id: menu.id,
                             name: menu.name,
                             description: menu.description,
                             price: menu.price,
                             imageUrl: menu.imageUrl,
+                            type: menu
+                                .type, // Pass the type to the Product constructor
                           ),
                         ),
                       );

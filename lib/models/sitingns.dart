@@ -1,54 +1,5 @@
-// import 'package:flutter/material.dart';
+library;
 
-// // ignore: camel_case_types
-// class sitingnsWidget extends StatelessWidget {
-//   const sitingnsWidget({
-//     super.key,
-//   });
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Drawer(
-//       child: ListView(
-//         children: [
-//           const DrawerHeader(
-//             decoration: BoxDecoration(
-//               color: Colors.blue,
-//             ),
-//             child: Column(
-//               children: [
-//                 CircleAvatar(
-//                   radius: 50,
-//                   backgroundImage: AssetImage('assets/images/profile.jpg'),
-//                 ),
-//                 Text('Ahmed Ali'),
-//               ],
-//             ),
-//           ),
-//           ListTile(
-//             title: const Text('Home'),
-//             onTap: () {
-//               Navigator.pop(context);
-//             },
-//           ),
-//           ListTile(
-//             title: const Text('My Cart'),
-//             onTap: () {
-//               Navigator.pop(context);
-//             },
-//           ),
-//           ListTile(
-//             title: const Text('Favorites'),
-//             onTap: () {
-//               Navigator.pop(context);
-//             },
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-//////////////////////////////////////////////////////////////////////////////////
 import 'package:flutter/material.dart';
 import 'package:restorant/screens/CartScreen.dart';
 import 'package:restorant/screens/favourite_screen.dart';
