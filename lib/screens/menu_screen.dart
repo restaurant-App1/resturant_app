@@ -6,9 +6,8 @@ import 'package:provider/provider.dart';
 import 'package:restorant/providers/favourite_provider.dart';
 
 class MenuScreen extends StatelessWidget {
-  final String producttype;
   const MenuScreen({super.key, required this.producttype});
-
+  final String producttype;
   @override
   Widget build(BuildContext context) {
     final filteredMenus =
@@ -56,8 +55,7 @@ class MenuScreen extends StatelessWidget {
                             description: menu.description,
                             price: menu.price,
                             imageUrl: menu.imageUrl,
-                            type: menu
-                                .type, // Pass the type to the Product constructor
+                            type: menu.type,
                           ),
                         ),
                       );

@@ -20,7 +20,7 @@ class ProductCard extends StatelessWidget {
           MaterialPageRoute(
             builder: (c) => MenuScreen(
               producttype: product.type,
-              productId: null,
+              // Pass the product ID to the MenuScreen
             ), ////////////////////////////////////
           ),
         );

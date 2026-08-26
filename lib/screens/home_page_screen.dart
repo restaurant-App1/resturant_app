@@ -94,8 +94,8 @@ class HomePageScreen extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (context) => MenuScreen(
-                        producttype: product.type,
-                        productId: product.id), /////////////////////
+                      producttype: product.type,
+                    ), /////////////////////
                   ),
                 );
               },

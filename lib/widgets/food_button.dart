@@ -26,7 +26,8 @@ class ProductCard extends StatelessWidget {
     Navigator.of(ctx).push(
       MaterialPageRoute(
         builder: (c) => MenuScreen(
-            producttype: product.type), ////////////////////////////////////
+          producttype: product.type,
+        ), ////////////////////////////////////
       ),
     );
   }
