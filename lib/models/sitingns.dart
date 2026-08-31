@@ -1,56 +1,10 @@
-// import 'package:flutter/material.dart';
+library;
 
-// // ignore: camel_case_types
-// class sitingnsWidget extends StatelessWidget {
-//   const sitingnsWidget({
-//     super.key,
-//   });
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Drawer(
-//       child: ListView(
-//         children: [
-//           const DrawerHeader(
-//             decoration: BoxDecoration(
-//               color: Colors.blue,
-//             ),
-//             child: Column(
-//               children: [
-//                 CircleAvatar(
-//                   radius: 50,
-//                   backgroundImage: AssetImage('assets/images/profile.jpg'),
-//                 ),
-//                 Text('Ahmed Ali'),
-//               ],
-//             ),
-//           ),
-//           ListTile(
-//             title: const Text('Home'),
-//             onTap: () {
-//               Navigator.pop(context);
-//             },
-//           ),
-//           ListTile(
-//             title: const Text('My Cart'),
-//             onTap: () {
-//               Navigator.pop(context);
-//             },
-//           ),
-//           ListTile(
-//             title: const Text('Favorites'),
-//             onTap: () {
-//               Navigator.pop(context);
-//             },
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-//////////////////////////////////////////////////////////////////////////////////
 import 'package:flutter/material.dart';
-import 'package:restorant/screens/log_in_screen.dart'; // Import LoginScreen for logout
+import 'package:restorant/screens/CartScreen.dart';
+import 'package:restorant/screens/favourite_screen.dart';
+import 'package:restorant/screens/log_in_screen.dart';
+import 'package:restorant/screens/profile_screen.dart'; // Import LoginScreen for logout
 
 class sitingnsWidget extends StatelessWidget {
   const sitingnsWidget({
@@ -93,21 +47,41 @@ class sitingnsWidget extends StatelessWidget {
             },
           ),
           ListTile(
+            leading: const Icon(Icons.person),
+            title: const Text('My Profile'),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const ProfileScreen(),
+                ),
+              );
+            },
+          ),
+          ListTile(
             leading: const Icon(Icons.shopping_cart),
             title: const Text('My Cart'),
             onTap: () {
-              Navigator.pop(context);
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const CartScreen(),
+                ),
+              ); // Navigate to CartScreen
             },
           ),
           ListTile(
             leading: const Icon(Icons.favorite),
             title: const Text('Favorites'),
             onTap: () {
-              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const FavoritesScreen(),
+                ),
+              ); // Navigate to FavoritesScreen
             },
           ),
           const Divider(),
-          // 🌟 NEW: Logout Button
+          //  Logout Button
           ListTile(
             leading: const Icon(Icons.logout, color: Colors.red),
             title: const Text('Logout', style: TextStyle(color: Colors.red)),

@@ -90,8 +90,7 @@ class CartScreen extends StatelessWidget {
                                       horizontal: 15, vertical: 10),
                                 ),
                                 onChanged: (value) {
-                                  cart.updateItemDetails(
-                                      cartItem.productId, value);
+                                  cart.updateItemDetails(cartItem.id, value);
                                 },
                               ),
                               const SizedBox(height: 10),
@@ -110,8 +109,8 @@ class CartScreen extends StatelessWidget {
                                         icon: const Icon(
                                             Icons.remove_circle_outline,
                                             color: Colors.red),
-                                        onPressed: () => cart
-                                            .decreaseItem(cartItem.productId),
+                                        onPressed: () =>
+                                            cart.decreaseItem(cartItem.id),
                                       ),
                                       // Quantity Number
                                       Container(
@@ -134,8 +133,8 @@ class CartScreen extends StatelessWidget {
                                         icon: const Icon(
                                             Icons.add_circle_outline,
                                             color: Colors.green),
-                                        onPressed: () => cart
-                                            .increaseItem(cartItem.productId),
+                                        onPressed: () =>
+                                            cart.increaseItem(cartItem.id),
                                       ),
                                     ],
                                   ),

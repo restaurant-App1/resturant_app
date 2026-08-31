@@ -19,7 +19,10 @@ class ProductCard extends StatelessWidget {
       onTap: () {
         Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (c) => MenuScreen(productId: product.id),
+            builder: (c) => MenuScreen(
+              producttype: product.type,
+              // Pass the product ID to the MenuScreen
+            ), ////////////////////////////////////
           ),
         );
       },
@@ -47,7 +50,7 @@ class ProductCard extends StatelessWidget {
                   height: 166.0,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(22),
-                    color: Colors.white,
+                    color: const Color.fromARGB(255, 237, 237, 223),
                     boxShadow: [
                       BoxShadow(
                         offset: const Offset(0, 15),

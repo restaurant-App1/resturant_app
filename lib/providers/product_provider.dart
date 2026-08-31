@@ -9,6 +9,7 @@ class ProductProvider with ChangeNotifier {
       description: 'Tap here and I will ride you to another circular world',
       price: 9.99,
       imageUrl: 'images/pizzaB.png',
+      type: 'pizza', // Added type
     ),
     Product(
       id: 2,
@@ -17,6 +18,7 @@ class ProductProvider with ChangeNotifier {
           'There are so many layers of meat right there, check it out!',
       price: 7.99,
       imageUrl: 'images/hamburgerr.png',
+      type: 'hamburger', // Added type
     ),
     Product(
       id: 3,
@@ -24,6 +26,7 @@ class ProductProvider with ChangeNotifier {
       description: 'Come with me to bring you to the deepest ocean of drinks',
       price: 2.99,
       imageUrl: 'images/pepsi.png',
+      type: 'drinks', // Added type
     ),
   ];
 
@@ -34,14 +37,14 @@ class ProductProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void removeProduct(int productId) {
+  void removeProduct(String productName) {
     // Changed to int
-    _products.removeWhere((product) => product.id == productId);
+    _products.removeWhere((product) => product.name == productName);
     notifyListeners();
   }
 
-  Product findById(int id) {
+  Product findById(String productName) {
     // Changed to int
-    return _products.firstWhere((product) => product.id == id);
+    return _products.firstWhere((product) => product.name == productName);
   }
 }
