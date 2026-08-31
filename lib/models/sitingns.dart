@@ -3,7 +3,8 @@ library;
 import 'package:flutter/material.dart';
 import 'package:restorant/screens/CartScreen.dart';
 import 'package:restorant/screens/favourite_screen.dart';
-import 'package:restorant/screens/log_in_screen.dart'; // Import LoginScreen for logout
+import 'package:restorant/screens/log_in_screen.dart';
+import 'package:restorant/screens/profile_screen.dart'; // Import LoginScreen for logout
 
 class sitingnsWidget extends StatelessWidget {
   const sitingnsWidget({
@@ -43,6 +44,17 @@ class sitingnsWidget extends StatelessWidget {
             title: const Text('Home'),
             onTap: () {
               Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.person),
+            title: const Text('My Profile'),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const ProfileScreen(),
+                ),
+              );
             },
           ),
           ListTile(
