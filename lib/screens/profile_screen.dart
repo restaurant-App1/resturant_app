@@ -1,7 +1,12 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
+import 'package:restorant/providers/myProfile_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -12,7 +17,25 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final picker = ImagePicker();
+
   File? _image;
+  late int _phoneNumber = 0;
+  late String _name = '';
+  late String _email = '';
+
+  void loadData() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _name = prefs.getString('name') ?? '';
+      _email = prefs.getString('email') ?? '';
+      _phoneNumber = prefs.getInt('phoneNumber') ?? 0;
+    });
+  }
+
+  void initState() {
+    super.initState();
+    loadData();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,17 +106,86 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ),
             ),
+            Consumer<myProfileProvider>(
+              builder: (context, profileProvider, child) {
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: 15.0, right: 15.0, top: 20.0),
+                      child: TextFormField(
+                        onTapOutside: (event) =>
+                            FocusScope.of(context).unfocus(),
+                        style: TextStyle(fontSize: 18, color: Colors.black87),
+                        initialValue: profileProvider.name,
+                        decoration: InputDecoration(
+                          labelText: 'Name',
+                          border: OutlineInputBorder(),
+                          prefixIcon: Icon(Icons.person_outline_rounded),
+                        ),
+                        readOnly: false,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: 15.0, right: 15.0, top: 20.0),
+                      child: TextFormField(
+                        onTapOutside: (event) =>
+                            FocusScope.of(context).unfocus(),
+                        groupId: FilteringTextInputFormatter.digitsOnly,
+                        style: TextStyle(fontSize: 18, color: Colors.black87),
+                        initialValue: _phoneNumber.toString(),
+                        decoration: InputDecoration(
+                          labelText: "phone Number",
+                          border: OutlineInputBorder(),
+                          prefixIcon: Icon(Icons.phone_android_outlined),
+                        ),
+                        readOnly: false,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: 15.0, right: 15.0, top: 20.0),
+                      child: TextFormField(
+                        onTapOutside: (event) =>
+                            FocusScope.of(context).unfocus(),
+                        style: TextStyle(fontSize: 18, color: Colors.black87),
+                        initialValue: profileProvider.email,
+                        decoration: InputDecoration(
+                          labelText: "email",
+                          border: OutlineInputBorder(),
+                          prefixIcon: Icon(Icons.mail_outline_rounded),
+                        ),
+                        readOnly: false,
+                      ),
+                    )
+                  ],
+                );
+              },
+            ),
           ],
         ),
       ),
     );
   }
+
+  void updateProfile() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      prefs.setString('name', _name);
+      prefs.setString('email', _email);
+      prefs.setInt('phoneNumber', _phoneNumber);
+    });
+  }
 }
 
-pickImage(ImageSource source) async {
+voidpickImage(ImageSource source) async {
+  final SharedPreferences prefs = await SharedPreferences.getInstance();
+
   var imagepicker = ImagePicker();
-  XFile? _file = await imagepicker.pickImage(source: source);
-  if (_file != null) {
-    return await _file.readAsBytes();
+
+  XFile? file = await imagepicker.pickImage(source: source);
+  if (file != null) {
+    return await file.readAsBytes();
   }
 }

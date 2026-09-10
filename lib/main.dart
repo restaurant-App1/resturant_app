@@ -3,6 +3,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:restorant/providers/favourite_provider.dart';
+import 'package:restorant/providers/myProfile_provider.dart';
 import 'package:restorant/providers/product_provider.dart';
 import 'package:restorant/providers/cart_provider.dart';
 import 'package:restorant/screens/log_in_screen.dart';
@@ -22,6 +23,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ProductProvider()),
         ChangeNotifierProvider(create: (_) => CartProvider()),
         ChangeNotifierProvider(create: (_) => FavouriteProvider()),
+        ChangeNotifierProvider(create: (_) => myProfileProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
