@@ -1,13 +1,10 @@
 library;
 
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:restorant/screens/CartScreen.dart';
 import 'package:restorant/screens/favourite_screen.dart';
 import 'package:restorant/screens/log_in_screen.dart';
-import 'package:restorant/screens/profile_screen.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:restorant/screens/profile_screen.dart'; // Import LoginScreen for logout
 
 class sitingnsWidget extends StatefulWidget {
   const sitingnsWidget({

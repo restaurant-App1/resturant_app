@@ -1,7 +1,8 @@
-// ignore_for_file: prefer_const_constructors
-
+// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:restorant/providers/myProfile_provider.dart';
@@ -15,62 +16,22 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  final nameController = TextEditingController();
-  final emailController = TextEditingController();
-  final phoneController = TextEditingController();
-
   final picker = ImagePicker();
 
   File? _image;
-  late String _phoneNumber = "+";
+  late int _phoneNumber = 0;
   late String _name = '';
   late String _email = '';
 
-  Future<void> loadData() async {
+  void loadData() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final savedName = prefs.getString('name') ?? '';
-    final savedEmail = prefs.getString('email') ?? '';
-    final savedPhone = prefs.getString('phoneNumber') ?? '+';
-    final savedImagePath = prefs.getString('profileImagePath');
-    if (!mounted) return;
     setState(() {
-      _name = savedName;
-      _email = savedEmail;
-      _phoneNumber = savedPhone;
-
-      nameController.text = savedName;
-      emailController.text = savedEmail;
-      phoneController.text = savedPhone;
-
-      if (savedImagePath != null && savedImagePath.isNotEmpty) {
-        final imageFile = File(savedImagePath);
-        if (imageFile.existsSync()) {
-          _image = imageFile;
-        }
-      }
+      _name = prefs.getString('name') ?? '';
+      _email = prefs.getString('email') ?? '';
+      _phoneNumber = prefs.getInt('phoneNumber') ?? 0;
     });
   }
 
-  Future<void> updateProfile() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-
-    await prefs.setString('name', nameController.text);
-    await prefs.setString('email', emailController.text);
-    await prefs.setString('phoneNumber', phoneController.text);
-    if (_image != null) {
-      prefs.setString('profileImagePath', _image!.path);
-    }
-    if (!mounted) return;
-    setState(
-      () {
-        _name = nameController.text;
-        _email = emailController.text;
-        _phoneNumber = phoneController.text;
-      },
-    );
-  }
-
-  @override
   void initState() {
     super.initState();
     loadData();
@@ -81,17 +42,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
     Future selectImage() async {
       final pickedFile = await picker.pickImage(source: ImageSource.gallery);
 
-      if (pickedFile == null) return;
-      final imageFile = File(pickedFile.path);
-
       if (!mounted) return;
 
       setState(
         () {
-          _image = imageFile;
+          if (pickedFile != null) {
+            _image = File(pickedFile.path);
+          }
         },
       );
-      await updateProfile();
     }
 
     return Scaffold(
@@ -120,6 +79,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 elevation: 10,
                 shape: CircleBorder(),
                 child: GestureDetector(
+                  // borderRadius: BorderRadius.all(Radius.circular(70)),
                   onTap: selectImage,
                   child: Container(
                     decoration: BoxDecoration(
@@ -152,66 +112,80 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(
-                        left: 15.0,
-                        right: 15.0,
-                        top: 20.0,
-                      ),
+                          left: 15.0, right: 15.0, top: 20.0),
                       child: TextFormField(
-                        controller: nameController,
+                        onTapOutside: (event) =>
+                            FocusScope.of(context).unfocus(),
+                        style: TextStyle(fontSize: 18, color: Colors.black87),
+                        initialValue: profileProvider.name,
                         decoration: InputDecoration(
                           labelText: 'Name',
                           border: OutlineInputBorder(),
                           prefixIcon: Icon(Icons.person_outline_rounded),
                         ),
+                        readOnly: false,
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(
                           left: 15.0, right: 15.0, top: 20.0),
                       child: TextFormField(
-                        controller: phoneController,
+                        onTapOutside: (event) =>
+                            FocusScope.of(context).unfocus(),
+                        groupId: FilteringTextInputFormatter.digitsOnly,
+                        style: TextStyle(fontSize: 18, color: Colors.black87),
+                        initialValue: _phoneNumber.toString(),
                         decoration: InputDecoration(
-                          labelText: 'Phone Number',
+                          labelText: "phone Number",
                           border: OutlineInputBorder(),
                           prefixIcon: Icon(Icons.phone_android_outlined),
                         ),
+                        readOnly: false,
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(
                           left: 15.0, right: 15.0, top: 20.0),
                       child: TextFormField(
-                        controller: emailController,
+                        onTapOutside: (event) =>
+                            FocusScope.of(context).unfocus(),
+                        style: TextStyle(fontSize: 18, color: Colors.black87),
+                        initialValue: profileProvider.email,
                         decoration: InputDecoration(
-                          labelText: 'Email',
+                          labelText: "email",
                           border: OutlineInputBorder(),
                           prefixIcon: Icon(Icons.mail_outline_rounded),
                         ),
+                        readOnly: false,
                       ),
                     )
                   ],
                 );
               },
             ),
-            Padding(
-                padding: const EdgeInsets.only(top: 20.0),
-                child: ElevatedButton(
-                  onPressed: () async {
-                    await updateProfile();
-
-                    if (!mounted) return;
-
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Profile saved successfully'),
-                      ),
-                    );
-                  },
-                  child: const Text('Update Profile'),
-                ))
           ],
         ),
       ),
     );
+  }
+
+  void updateProfile() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    setState(() {
+      prefs.setString('name', _name);
+      prefs.setString('email', _email);
+      prefs.setInt('phoneNumber', _phoneNumber);
+    });
+  }
+}
+
+voidpickImage(ImageSource source) async {
+  final SharedPreferences prefs = await SharedPreferences.getInstance();
+
+  var imagepicker = ImagePicker();
+
+  XFile? file = await imagepicker.pickImage(source: source);
+  if (file != null) {
+    return await file.readAsBytes();
   }
 }
