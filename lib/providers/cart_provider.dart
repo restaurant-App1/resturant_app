@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:restorant/models/product.dart';
 
 class CartItem {
-  final int productId;
+  final int id;
   final String name;
   final double price;
   int quantity;
   String details;
 
   CartItem({
-    required this.productId,
+    required this.id,
     required this.name,
     required this.price,
     this.quantity = 1,
@@ -38,7 +38,7 @@ class CartProvider with ChangeNotifier {
       _items.update(
         product.id,
         (existingItem) => CartItem(
-          productId: existingItem.productId,
+          id: existingItem.id,
           name: existingItem.name,
           price: existingItem.price,
           quantity: existingItem.quantity + 1,
@@ -49,7 +49,7 @@ class CartProvider with ChangeNotifier {
       _items.putIfAbsent(
         product.id,
         () => CartItem(
-          productId: product.id,
+          id: product.id,
           name: product.name,
           price: product.price,
           quantity: 1,
@@ -65,7 +65,7 @@ class CartProvider with ChangeNotifier {
     _items.update(
       productId,
       (existingItem) => CartItem(
-        productId: existingItem.productId,
+        id: existingItem.id,
         name: existingItem.name,
         price: existingItem.price,
         quantity: existingItem.quantity + 1,
@@ -81,7 +81,7 @@ class CartProvider with ChangeNotifier {
       _items.update(
         productId,
         (existingItem) => CartItem(
-          productId: existingItem.productId,
+          id: existingItem.id,
           name: existingItem.name,
           price: existingItem.price,
           quantity: existingItem.quantity - 1,
@@ -99,7 +99,7 @@ class CartProvider with ChangeNotifier {
     _items.update(
       productId,
       (existingItem) => CartItem(
-        productId: existingItem.productId,
+        id: existingItem.id,
         name: existingItem.name,
         price: existingItem.price,
         quantity: existingItem.quantity,

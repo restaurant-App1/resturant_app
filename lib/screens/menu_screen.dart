@@ -1,5 +1,3 @@
-// ignore_for_file: prefer_const_constructors
-
 import 'package:flutter/material.dart';
 import 'package:restorant/models/menu_of_product.dart';
 import 'package:restorant/models/product.dart';
@@ -8,12 +6,12 @@ import 'package:provider/provider.dart';
 import 'package:restorant/providers/favourite_provider.dart';
 
 class MenuScreen extends StatelessWidget {
-  final int productId;
-  const MenuScreen({super.key, required this.productId});
-
+  const MenuScreen({super.key, required this.producttype});
+  final String producttype;
   @override
   Widget build(BuildContext context) {
-    final filteredMenus = menus.where((menu) => menu.id == productId).toList();
+    final filteredMenus =
+        menus.where((menu) => menu.type == producttype).toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -28,20 +26,20 @@ class MenuScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(
+            const SizedBox(
               child: Divider(
                 color: Colors.grey,
               ),
             ),
             ListView.builder(
               shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
+              physics: const NeverScrollableScrollPhysics(),
               itemCount: filteredMenus.length,
               itemBuilder: (context, index) {
                 final menu = filteredMenus[index];
                 return Card(
-                  color: Color.fromARGB(255, 237, 237, 223),
-                  margin: EdgeInsets.symmetric(
+                  color: const Color.fromARGB(255, 237, 237, 223),
+                  margin: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 8,
                   ),
@@ -52,11 +50,12 @@ class MenuScreen extends StatelessWidget {
                         context: context,
                         builder: (context) => NumberSelectionDialog(
                           product: Product(
-                            id: menu.cartId,
+                            id: menu.id,
                             name: menu.name,
                             description: menu.description,
                             price: menu.price,
                             imageUrl: menu.imageUrl,
+                            type: menu.type,
                           ),
                         ),
                       );
@@ -106,13 +105,13 @@ class _NumberSelectionDialogState extends State<NumberSelectionDialog> {
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          SizedBox(
+          const SizedBox(
             width: 30,
           ),
           Text(
               ' ${String.fromCharCode(0x1F917)}${String.fromCharCode(0x1F355)}${String.fromCharCode(0x1F354)}${String.fromCharCode(0x1F379)}${String.fromCharCode(0x1F60B)} '),
           IconButton(
-            icon: Icon(Icons.close), // Close (X) button
+            icon: const Icon(Icons.close), // Close (X) button
             onPressed: () {
               Navigator.pop(context); // Close the dialog
             },
@@ -130,7 +129,7 @@ class _NumberSelectionDialogState extends State<NumberSelectionDialog> {
                 diameterRatio: 1.5,
                 perspective: 0.005,
                 physics:
-                    FixedExtentScrollPhysics(), // Ensures snapping to items
+                    const FixedExtentScrollPhysics(), // Ensures snapping to items
                 onSelectedItemChanged: (index) {
                   setState(() {
                     _selectedIndex = index; // Update the selected index
@@ -144,10 +143,10 @@ class _NumberSelectionDialogState extends State<NumberSelectionDialog> {
                       children: [
                         Text(
                           '${index + 1}', // Start from 1 instead of 0
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontSize: 20, fontWeight: FontWeight.bold),
                         ),
-                        Divider(
+                        const Divider(
                           color: Colors.grey,
                           thickness: 1,
                           indent: 40,
@@ -159,14 +158,15 @@ class _NumberSelectionDialogState extends State<NumberSelectionDialog> {
                 ),
               ),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 247, 5, 5),
-                    padding: EdgeInsets.symmetric(horizontal: 60, vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 60, vertical: 15),
                   ),
                   onPressed: () {
                     // Handle the selected number
@@ -191,10 +191,10 @@ class _NumberSelectionDialogState extends State<NumberSelectionDialog> {
                     // Close the dialog after selection
                     Navigator.pop(context, selectedNumber);
                   },
-                  child: Text('Confirm'),
+                  child: const Text('Confirm'),
                 ),
                 ////////////////////////////////////////////////////
-                SizedBox(
+                const SizedBox(
                   width: 20,
                 ),
                 ElevatedButton(
@@ -203,7 +203,8 @@ class _NumberSelectionDialogState extends State<NumberSelectionDialog> {
                     backgroundColor: isFav
                         ? Colors.red
                         : const Color.fromARGB(255, 247, 5, 5),
-                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 15),
                   ),
                   onPressed: () {
                     // 🌟 NEW EDIT: Toggle the favourite status

@@ -1,72 +1,56 @@
-// import 'package:flutter/material.dart';
+library;
 
-// // ignore: camel_case_types
-// class sitingnsWidget extends StatelessWidget {
-//   const sitingnsWidget({
-//     super.key,
-//   });
+import 'dart:io';
 
-//   @override
-//   Widget build(BuildContext context) {
-//     return Drawer(
-//       child: ListView(
-//         children: [
-//           const DrawerHeader(
-//             decoration: BoxDecoration(
-//               color: Colors.blue,
-//             ),
-//             child: Column(
-//               children: [
-//                 CircleAvatar(
-//                   radius: 50,
-//                   backgroundImage: AssetImage('assets/images/profile.jpg'),
-//                 ),
-//                 Text('Ahmed Ali'),
-//               ],
-//             ),
-//           ),
-//           ListTile(
-//             title: const Text('Home'),
-//             onTap: () {
-//               Navigator.pop(context);
-//             },
-//           ),
-//           ListTile(
-//             title: const Text('My Cart'),
-//             onTap: () {
-//               Navigator.pop(context);
-//             },
-//           ),
-//           ListTile(
-//             title: const Text('Favorites'),
-//             onTap: () {
-//               Navigator.pop(context);
-//             },
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-//////////////////////////////////////////////////////////////////////////////////
 import 'package:flutter/material.dart';
 import 'package:restorant/screens/CartScreen.dart';
 import 'package:restorant/screens/favourite_screen.dart';
-import 'package:restorant/screens/log_in_screen.dart'; // Import LoginScreen for logout
+import 'package:restorant/screens/log_in_screen.dart';
+import 'package:restorant/screens/profile_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-class sitingnsWidget extends StatelessWidget {
+class sitingnsWidget extends StatefulWidget {
   const sitingnsWidget({
     super.key,
   });
-
   @override
+  State<sitingnsWidget> createState() => _sitingnsWidgetState();
+}
+
+class _sitingnsWidgetState extends State<sitingnsWidget> {
+  @override
+  String _name = '';
+  File? _image;
+
+  void initState() {
+    loadProfile();
+  }
+
+  Future<void> loadProfile() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final savedName = prefs.getString('name') ?? 'User Name';
+    final savedImagePath = prefs.getString('profileImagePath');
+    if (!mounted) return;
+
+    setState(() {
+      _name = savedName;
+
+      if (savedImagePath != null && savedImagePath.isNotEmpty) {
+        final imageFile = File(savedImagePath);
+        if (imageFile.existsSync()) {
+          _image = imageFile;
+        }
+      }
+    });
+  }
+
   Widget build(BuildContext context) {
     return Drawer(
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          const DrawerHeader(
-            decoration: BoxDecoration(
+          DrawerHeader(
+            decoration: const BoxDecoration(
               color: Color(0xFFFF7A00), // Matches the new theme
             ),
             child: Column(
@@ -74,12 +58,15 @@ class sitingnsWidget extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 40,
-                  backgroundImage: AssetImage('images/resturant.jpg'),
+                  backgroundImage: _image != null
+                      ? FileImage(_image!)
+                      : const NetworkImage(
+                          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSNyA3c91V_dPVwyNRzNmBWc7HorGaVhUS9VEpv7NiuwshlflIQg&s&ec=121966422'),
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 Text(
-                  'Ahmed Ali',
-                  style: TextStyle(
+                  _name.isNotEmpty ? _name : ' User Name',
+                  style: const TextStyle(
                       color: Colors.white,
                       fontSize: 18,
                       fontWeight: FontWeight.bold),
@@ -92,6 +79,17 @@ class sitingnsWidget extends StatelessWidget {
             title: const Text('Home'),
             onTap: () {
               Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.person),
+            title: const Text('My Profile'),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const ProfileScreen(),
+                ),
+              );
             },
           ),
           ListTile(
@@ -124,7 +122,6 @@ class sitingnsWidget extends StatelessWidget {
             title: const Text('Logout', style: TextStyle(color: Colors.red)),
             onTap: () {
               Navigator.pop(context); // Close the drawer first
-              // Navigate to LoginScreen and clear all previous screens from history
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(builder: (context) => const LoginScreen()),

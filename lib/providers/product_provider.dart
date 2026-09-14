@@ -4,11 +4,12 @@ import 'package:restorant/models/product.dart';
 class ProductProvider with ChangeNotifier {
   final List<Product> _products = [
     Product(
-      id: 1, // Changed to int
+      id: 1,
       name: 'Delicious Pizza',
       description: 'Tap here and I will ride you to another circular world',
       price: 9.99,
       imageUrl: 'images/pizzaB.png',
+      type: 'pizza',
     ),
     Product(
       id: 2,
@@ -17,6 +18,7 @@ class ProductProvider with ChangeNotifier {
           'There are so many layers of meat right there, check it out!',
       price: 7.99,
       imageUrl: 'images/hamburgerr.png',
+      type: 'hamburger',
     ),
     Product(
       id: 3,
@@ -24,6 +26,7 @@ class ProductProvider with ChangeNotifier {
       description: 'Come with me to bring you to the deepest ocean of drinks',
       price: 2.99,
       imageUrl: 'images/pepsi.png',
+      type: 'drinks',
     ),
   ];
 
@@ -34,14 +37,12 @@ class ProductProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void removeProduct(int productId) {
-    // Changed to int
-    _products.removeWhere((product) => product.id == productId);
+  void removeProduct(String productName) {
+    _products.removeWhere((product) => product.name == productName);
     notifyListeners();
   }
 
-  Product findById(int id) {
-    // Changed to int
-    return _products.firstWhere((product) => product.id == id);
+  Product findById(String productName) {
+    return _products.firstWhere((product) => product.name == productName);
   }
 }

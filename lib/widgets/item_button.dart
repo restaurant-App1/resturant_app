@@ -33,26 +33,3 @@ class ItemButton extends StatelessWidget {
     );
   }
 }
-
-
-
-      //    SingleChildScrollView(
-      //   scrollDirection: Axis.horizontal, // Enable horizontal scrolling
-      //   child: Row(
-      //     children: [
-      //       ItemButton(),
-      //       SizedBox(
-      //         width: 20,
-      //       ),
-      //       ItemButton(),
-      //       SizedBox(
-      //         width: 20,
-      //       ),
-      //       ItemButton(),
-      //       SizedBox(
-      //         width: 20,
-      //       ),
-
-      //     ],
-      //   ),
-      // ),
