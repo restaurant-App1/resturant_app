@@ -101,6 +101,7 @@ class HomePageScreen extends StatelessWidget {
               },
               child: ProductCard(
                 product: product,
+                type: product.type,
               ),
             );
           }),

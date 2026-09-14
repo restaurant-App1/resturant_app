@@ -4,7 +4,7 @@ import 'package:restorant/models/product.dart';
 class ProductProvider with ChangeNotifier {
   final List<Product> _products = [
     Product(
-      id: 1, // Changed to int
+      id: 1,
       name: 'Delicious Pizza',
       description: 'Tap here and I will ride you to another circular world',
       price: 9.99,

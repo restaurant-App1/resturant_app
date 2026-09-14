@@ -1,5 +1,5 @@
 class Product {
-  final int id; // Changed to int to match your MenuScreen logic
+  final int id;
   final String name;
   final String description;
   final double price;

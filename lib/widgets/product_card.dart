@@ -5,10 +5,12 @@ import 'package:restorant/screens/menu_screen.dart';
 
 class ProductCard extends StatelessWidget {
   final Product product;
+  final String type;
 
   const ProductCard({
     super.key,
     required this.product,
+    required this.type,
   });
 
   @override
