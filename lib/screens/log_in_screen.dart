@@ -1,7 +1,9 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:restorant/screens/admin-screen.dart';
 import 'package:restorant/screens/home_page_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -213,7 +215,7 @@ class _LoginScreenState extends State<LoginScreen>
                               onTapDown: (_) => _buttonController.forward(),
                               onTapUp: (_) => _buttonController.reverse(),
                               onTapCancel: () => _buttonController.reverse(),
-                              onTap: () {
+                              onTap: () async {
                                 String enteredEmail =
                                     emailController.text.trim();
                                 String enteredPassword =
@@ -236,8 +238,11 @@ class _LoginScreenState extends State<LoginScreen>
                                   );
                                   return;
                                 }
+                                final prefs =
+                                    await SharedPreferences.getInstance();
+                                await prefs.setString('email', enteredEmail);
 
-                                if (enteredEmail == "admin@example.com" &&
+                                if (enteredEmail == "admin@restaurant.com" &&
                                     enteredPassword == "admin123") {
                                   Navigator.pushReplacement(
                                     context,
@@ -285,85 +290,6 @@ class _LoginScreenState extends State<LoginScreen>
             ),
           ),
         ],
-      ),
-    );
-  }
-} // <--- 🌟 Correctly closed LoginScreen
-
-// 🌟 AdminScreen with a new Drawer for Logout
-class AdminScreen extends StatelessWidget {
-  const AdminScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: const Text('Admin Panel'),
-        backgroundColor: const Color(0xFFFF7A00),
-        foregroundColor: Colors.white,
-      ),
-      // 🌟 NEW: Added a Drawer just like the HomePage settings button
-      drawer: Drawer(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            const DrawerHeader(
-              decoration: BoxDecoration(
-                color: Color(0xFFFF7A00),
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.admin_panel_settings,
-                      size: 60, color: Colors.white),
-                  SizedBox(height: 10),
-                  Text(
-                    'Admin Dashboard',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.dashboard),
-              title: const Text('Dashboard'),
-              onTap: () {
-                Navigator.pop(context);
-              },
-            ),
-            const Divider(),
-            // 🌟 NEW: Logout Button
-            ListTile(
-              leading: const Icon(Icons.logout, color: Colors.red),
-              title: const Text('Logout', style: TextStyle(color: Colors.red)),
-              onTap: () {
-                Navigator.pop(context); // Close drawer
-                // Navigate to LoginScreen and clear all previous screens from history
-                Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(builder: (context) => const LoginScreen()),
-                  (Route<dynamic> route) => false,
-                );
-              },
-            ),
-          ],
-        ),
-      ),
-      body: Container(
-        child: const Column(
-          children: [
-            SizedBox(
-              child: Divider(
-                color: Colors.grey,
-              ),
-            ),
-            Text("Welcome, Admin! Here you can manage the app."),
-          ],
-        ),
       ),
     );
   }
