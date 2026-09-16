@@ -125,3 +125,4 @@ class FavouritesScreen extends StatelessWidget {
 class FavoritesScreen extends FavouritesScreen {
   const FavoritesScreen({super.key});
 }
+

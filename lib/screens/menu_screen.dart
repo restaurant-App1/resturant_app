@@ -6,13 +6,37 @@ import 'package:provider/provider.dart';
 import 'package:restorant/providers/favourite_provider.dart';
 
 class MenuScreen extends StatelessWidget {
-  const MenuScreen({super.key, required this.producttype});
+  const MenuScreen({super.key, required this.producttype, this.productId});
+
   final String producttype;
+  final int? productId;
   @override
   Widget build(BuildContext context) {
     final filteredMenus =
         menus.where((menu) => menu.type == producttype).toList();
+    if (productId != null) {
+      final selectedMenu = menus.firstWhere(
+        (menu) => menu.id == productId,
+      );
 
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) {
+          showDialog(
+            context: context,
+            builder: (context) => NumberSelectionDialog(
+              product: Product(
+                id: selectedMenu.id,
+                name: selectedMenu.name,
+                description: selectedMenu.description,
+                price: selectedMenu.price,
+                imageUrl: selectedMenu.imageUrl,
+                type: selectedMenu.type,
+              ),
+            ),
+          );
+        }
+      });
+    }
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(

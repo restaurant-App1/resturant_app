@@ -203,7 +203,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           FocusScope.of(context).unfocus();
                         },
                       ),
-                    )
+                    ),
                   ],
                 );
               },
