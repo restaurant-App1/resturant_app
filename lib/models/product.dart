@@ -4,7 +4,7 @@ class Product {
   final String description;
   final double price;
   final String imageUrl;
-  final String type;
+  final String type; // Added type property
 
   Product({
     required this.id,
@@ -12,6 +12,6 @@ class Product {
     required this.description,
     required this.price,
     required this.imageUrl,
-    required this.type,
+    required this.type, // Added type to constructor
   });
 }
