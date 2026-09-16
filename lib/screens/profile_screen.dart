@@ -32,6 +32,45 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 
+  Future<void> updateProfile() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final name = nameController.text.trim();
+    final email = emailController.text.trim();
+    final phone = phoneController.text.trim();
+
+    String imagePath = '';
+    if (_image != null) {
+      imagePath = _image!.path;
+    }
+    await prefs.setString('name', name);
+    await prefs.setString('email', email);
+    await prefs.setString('phoneNumber', phone);
+
+    if (imagePath.isNotEmpty) {
+      await prefs.setString('profileImagePath', imagePath);
+    } else {
+      await prefs.remove('profileImagePath');
+    }
+    if (!mounted) return;
+
+    context.read<myProfileProvider>().updateProfile(
+          name: name,
+          emaill: email,
+          phoneNumberr: phone,
+          imagePath: imagePath,
+        );
+
+    setState(
+      () {
+        _name = name;
+        _email = email;
+        _phoneNumber = phone;
+      },
+    );
+  }
+
+  @override
   void initState() {
     super.initState();
     loadData();
@@ -123,7 +162,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           border: OutlineInputBorder(),
                           prefixIcon: Icon(Icons.person_outline_rounded),
                         ),
-                        readOnly: false,
+                        onTapOutside: (PointerDownEvent event) {
+                          FocusScope.of(context).unfocus();
+                        },
                       ),
                     ),
                     Padding(
@@ -140,7 +181,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           border: OutlineInputBorder(),
                           prefixIcon: Icon(Icons.phone_android_outlined),
                         ),
-                        readOnly: false,
+                        onTapOutside: (PointerDownEvent event) {
+                          FocusScope.of(context).unfocus();
+                        },
                       ),
                     ),
                     Padding(
@@ -156,12 +199,40 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           border: OutlineInputBorder(),
                           prefixIcon: Icon(Icons.mail_outline_rounded),
                         ),
-                        readOnly: false,
+                        onTapOutside: (PointerDownEvent event) {
+                          FocusScope.of(context).unfocus();
+                        },
                       ),
                     )
                   ],
                 );
               },
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 20.0),
+              child: ElevatedButton(
+                onPressed: () async {
+                  await updateProfile();
+
+                  if (!mounted) return;
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Profile saved successfully'),
+                    ),
+                  );
+                },
+                child: const Text('Update Profile'),
+              ),
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            ElevatedButton(
+              onPressed: resetProfile,
+              child: const Text(
+                'Reset Profile',
+              ),
             ),
           ],
         ),
@@ -169,23 +240,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  void updateProfile() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
+  Future<void> resetProfile() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('name');
+    await prefs.remove('email');
+    await prefs.remove('phoneNumber');
+    await prefs.remove('profileImagePath');
+    if (!mounted) return;
+    context.read<myProfileProvider>().resetProfile();
     setState(() {
-      prefs.setString('name', _name);
-      prefs.setString('email', _email);
-      prefs.setInt('phoneNumber', _phoneNumber);
+      _name = myProfileProvider.DefaultName;
+      _email = myProfileProvider.DefaultEmail;
+      _phoneNumber = myProfileProvider.DefaultPhoneNumber;
+      _image = null;
+      nameController.text = myProfileProvider.DefaultName;
+      emailController.text = myProfileProvider.DefaultEmail;
+      phoneController.text = myProfileProvider.DefaultPhoneNumber;
     });
-  }
-}
-
-voidpickImage(ImageSource source) async {
-  final SharedPreferences prefs = await SharedPreferences.getInstance();
-
-  var imagepicker = ImagePicker();
-
-  XFile? file = await imagepicker.pickImage(source: source);
-  if (file != null) {
-    return await file.readAsBytes();
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Profile reset to default values'),
+      ),
+    );
   }
 }
