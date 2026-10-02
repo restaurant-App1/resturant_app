@@ -3,9 +3,10 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:provider/provider.dart';
-import 'package:restorant/providers/myProfile_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restorant/Bloc/profile/profile_bloc.dart';
+import 'package:restorant/Bloc/profile/profile_event.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -73,11 +74,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
     if (!mounted) return;
 
-    context.read<myProfileProvider>().updateProfile(
-          name: name,
-          emaill: email,
-          phoneNumberr: phone,
-          imagePath: imagePath,
+    context.read<ProfileBloc>().add(
+          UpdateProfile(
+            name: name,
+            email: email,
+            phoneNumber: phone,
+            imagePath: imagePath,
+          ),
         );
 
     setState(
@@ -165,61 +168,53 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ),
             ),
-            Consumer<myProfileProvider>(
-              builder: (context, profileProvider, child) {
-                return Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        left: 15.0,
-                        right: 15.0,
-                        top: 20.0,
-                      ),
-                      child: TextFormField(
-                        controller: nameController,
-                        decoration: InputDecoration(
-                          labelText: 'Name',
-                          border: OutlineInputBorder(),
-                          prefixIcon: Icon(Icons.person_outline_rounded),
-                        ),
-                        onTapOutside: (PointerDownEvent event) {
-                          FocusScope.of(context).unfocus();
-                        },
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(
-                          left: 15.0, right: 15.0, top: 20.0),
-                      child: TextFormField(
-                        controller: phoneController,
-                        decoration: InputDecoration(
-                          labelText: 'Phone Number',
-                          border: OutlineInputBorder(),
-                          prefixIcon: Icon(Icons.phone_android_outlined),
-                        ),
-                        onTapOutside: (PointerDownEvent event) {
-                          FocusScope.of(context).unfocus();
-                        },
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(
-                          left: 15.0, right: 15.0, top: 20.0),
-                      child: TextFormField(
-                        controller: emailController,
-                        decoration: InputDecoration(
-                          labelText: 'Email',
-                          border: OutlineInputBorder(),
-                          prefixIcon: Icon(Icons.mail_outline_rounded),
-                        ),
-                        onTapOutside: (PointerDownEvent event) {
-                          FocusScope.of(context).unfocus();
-                        },
-                      ),
-                    ),
-                  ],
-                );
-              },
+            Padding(
+              padding: const EdgeInsets.only(
+                left: 15.0,
+                right: 15.0,
+                top: 20.0,
+              ),
+              child: TextFormField(
+                controller: nameController,
+                decoration: InputDecoration(
+                  labelText: 'Name',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.person_outline_rounded),
+                ),
+                onTapOutside: (PointerDownEvent event) {
+                  FocusScope.of(context).unfocus();
+                },
+              ),
+            ),
+            Padding(
+              padding:
+                  const EdgeInsets.only(left: 15.0, right: 15.0, top: 20.0),
+              child: TextFormField(
+                controller: phoneController,
+                decoration: InputDecoration(
+                  labelText: 'Phone Number',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.phone_android_outlined),
+                ),
+                onTapOutside: (PointerDownEvent event) {
+                  FocusScope.of(context).unfocus();
+                },
+              ),
+            ),
+            Padding(
+              padding:
+                  const EdgeInsets.only(left: 15.0, right: 15.0, top: 20.0),
+              child: TextFormField(
+                controller: emailController,
+                decoration: InputDecoration(
+                  labelText: 'Email',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.mail_outline_rounded),
+                ),
+                onTapOutside: (PointerDownEvent event) {
+                  FocusScope.of(context).unfocus();
+                },
+              ),
             ),
             Padding(
               padding: const EdgeInsets.only(top: 20.0),
@@ -260,15 +255,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
     await prefs.remove('phoneNumber');
     await prefs.remove('profileImagePath');
     if (!mounted) return;
-    context.read<myProfileProvider>().resetProfile();
+    context.read<ProfileBloc>().add(
+          ResetProfile(),
+        );
     setState(() {
-      _name = myProfileProvider.DefaultName;
-      _email = myProfileProvider.DefaultEmail;
-      _phoneNumber = myProfileProvider.DefaultPhoneNumber;
+      _name = '';
+      _email = '';
+      _phoneNumber = '+';
       _image = null;
-      nameController.text = myProfileProvider.DefaultName;
-      emailController.text = myProfileProvider.DefaultEmail;
-      phoneController.text = myProfileProvider.DefaultPhoneNumber;
+      nameController.text = '';
+      emailController.text = '';
+      phoneController.text = '+';
     });
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(

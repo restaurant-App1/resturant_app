@@ -1,12 +1,12 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:restorant/providers/favourite_provider.dart';
-import 'package:restorant/providers/myProfile_provider.dart';
-import 'package:restorant/providers/product_provider.dart';
-import 'package:restorant/providers/cart_provider.dart';
+import 'package:restorant/Bloc/product/product_bloc.dart';
+import 'package:restorant/Bloc/profile/profile_bloc.dart';
 import 'package:restorant/screens/log_in_screen.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restorant/Bloc/cart/cart_bloc.dart';
+import 'package:restorant/Bloc/favourite/favourite_bloc.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,13 +17,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      // This makes the Providers available to the whole app
+    return MultiBlocProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => ProductProvider()),
-        ChangeNotifierProvider(create: (_) => CartProvider()),
-        ChangeNotifierProvider(create: (_) => FavouriteProvider()),
-        ChangeNotifierProvider(create: (_) => myProfileProvider()),
+        BlocProvider(create: (_) => CartBloc()),
+        BlocProvider(create: (_) => FavouriteBloc()),
+        BlocProvider(create: (_) => ProductBloc()),
+        BlocProvider(create: (_) => ProfileBloc()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
