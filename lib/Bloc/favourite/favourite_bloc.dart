@@ -5,7 +5,9 @@ import 'package:restorant/Bloc/favourite/favourite_state.dart';
 class FavouriteBloc extends Bloc<FavouriteEvent, FavouriteState> {
   FavouriteBloc() : super(FavouriteLoaded(favourites: [])) {
     on<AddToFavourite>((event, emit) {
-      final currentFavourites = (state as FavouriteLoaded).favourites;
+      final currentFavourites = {
+        ...(state as FavouriteLoaded).favourites,
+      };
 
       if (!currentFavourites
           .any((favourite) => favourite.name == event.product.name)) {
@@ -15,7 +17,9 @@ class FavouriteBloc extends Bloc<FavouriteEvent, FavouriteState> {
     });
 
     on<RemoveFromFavourite>((event, emit) {
-      final currentFavourites = (state as FavouriteLoaded).favourites;
+      final currentFavourites = {
+        ...(state as FavouriteLoaded).favourites,
+      };
       final wasFavourite = currentFavourites.any(
         (favourite) => favourite.name == event.product.name,
       );

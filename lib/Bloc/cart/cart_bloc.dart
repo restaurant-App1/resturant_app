@@ -12,7 +12,9 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         name: event.product.name,
         price: event.product.price,
       );
-      final itemsnewState = (state as BasketState).items;
+      final itemsnewState = {
+        ...(state as BasketState).items,
+      };
 
       if (itemsnewState.containsKey(event.product.id)) {
         final existingItem = itemsnewState[event.product.id]!;
@@ -34,7 +36,9 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     ///////////////////////////////////////////////////
 
     on<IncreaseItem>((event, emit) {
-      final itemsnewState = (state as BasketState).items;
+      final itemsnewState = {
+        ...(state as BasketState).items,
+      };
 
       final existingItem = itemsnewState[event.productId]!;
 
@@ -54,7 +58,9 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     ///////////////////////////////////////////////////
     ///
     on<DecreaseItem>((event, emit) {
-      final itemsnewState = (state as BasketState).items;
+      final itemsnewState = {
+        ...(state as BasketState).items,
+      };
       final existingItem = itemsnewState[event.productId]!;
 
       if (existingItem.quantity > 1) {
@@ -69,7 +75,9 @@ class CartBloc extends Bloc<CartEvent, CartState> {
 
     ////////////////////////////////////////////////
     on<UpdateItemDetails>((event, emit) {
-      final itemsnewState = (state as BasketState).items;
+      final itemsnewState = {
+        ...(state as BasketState).items,
+      };
       final existingItem = itemsnewState[event.productId]!;
 
       final updatedItem = CartItem(
@@ -86,7 +94,9 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     });
     ///////////////////////////////////
     on<RemoveItem>((event, emit) {
-      final itemsnewState = (state as BasketState).items;
+      final itemsnewState = {
+        ...(state as BasketState).items,
+      };
       itemsnewState.remove(event.productId);
 
       final newStateMap = BasketState(items: itemsnewState);
@@ -94,7 +104,9 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     });
     //////////////////////////////////////
     on<ClearCart>((event, emit) {
-      final itemsnewState = (state as BasketState).items;
+      final itemsnewState = {
+        ...(state as BasketState).items,
+      };
       itemsnewState.clear();
       final newStateMap = BasketState(items: itemsnewState);
       emit(newStateMap);
