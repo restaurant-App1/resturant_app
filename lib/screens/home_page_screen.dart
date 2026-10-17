@@ -1,29 +1,42 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:restorant/providers/product_provider.dart';
-import 'package:restorant/providers/cart_provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:restorant/Bloc/cart/cart_bloc.dart';
+import 'package:restorant/Bloc/cart/cart_state.dart';
+import 'package:restorant/Bloc/product/product_bloc.dart';
+import 'package:restorant/Bloc/product/product_event.dart';
 import 'package:restorant/models/sitingns.dart';
 import 'package:restorant/screens/CartScreen.dart';
 import 'package:restorant/widgets/textFeld_button.dart';
 import 'package:restorant/screens/search_screen.dart';
 import 'package:restorant/screens/menu_screen.dart';
 import 'package:restorant/widgets/product_card.dart';
+import 'package:restorant/Bloc/product/product_state.dart';
 
-class HomePageScreen extends StatelessWidget {
+class HomePageScreen extends StatefulWidget {
   const HomePageScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final products = Provider.of<ProductProvider>(context).products;
+  State<HomePageScreen> createState() => _HomePageScreenState();
+}
 
+class _HomePageScreenState extends State<HomePageScreen> {
+  @override
+  void initState() {
+    super.initState();
+
+    context.read<ProductBloc>().add(LoadProducts());
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Food_O_Kool'),
         actions: [
-          Consumer<CartProvider>(
-            builder: (context, cart, child) {
+          BlocBuilder<CartBloc, CartState>(
+            builder: (context, state) {
               return Stack(
                 children: [
                   IconButton(
@@ -36,7 +49,7 @@ class HomePageScreen extends StatelessWidget {
                       );
                     },
                   ),
-                  if (cart.itemCount > 0)
+                  if ((state as BasketState).itemCount > 0)
                     Positioned(
                       right: 8,
                       top: 8,
@@ -51,7 +64,7 @@ class HomePageScreen extends StatelessWidget {
                           minHeight: 16,
                         ),
                         child: Text(
-                          '${cart.itemCount}',
+                          '${(state).itemCount}',
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 10,
@@ -69,44 +82,50 @@ class HomePageScreen extends StatelessWidget {
       ),
       drawer: const sitingnsWidget(), // This now has the Logout button!
       backgroundColor: const Color(0xFFF9F9F9),
-      body: ListView(
-        children: [
-          AspectRatio(
-            aspectRatio: 20 / 11,
-            child: Image.asset('images/resturant.jpg', fit: BoxFit.cover),
-          ),
-          const SizedBox(height: 10),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 10),
-            child: textfeld_button(
-              readOnly: true,
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(builder: (c) => const SearchScreen()),
-                );
-              },
+
+      body: BlocBuilder<ProductBloc, ProductState>(builder: (context, state) {
+        final products = (state as ProductLoaded).products;
+
+        return ListView(
+          children: [
+            AspectRatio(
+              aspectRatio: 20 / 11,
+              child: Image.asset('images/resturant.jpg', fit: BoxFit.cover),
             ),
-          ),
-          ...products.map((product) {
-            return GestureDetector(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => MenuScreen(
-                      producttype: product.type,
-                    ), /////////////////////
-                  ),
-                );
-              },
-              child: ProductCard(
-                product: product,
-                type: product.type,
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 15.0, vertical: 20),
+              child: textfeldButton(
+                onChangeds: (value) {},
+                readOnly: true,
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (c) => const SearchScreen()),
+                  );
+                },
               ),
-            );
-          }),
-        ],
-      ),
+            ),
+            ...products.map((product) {
+              return GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => MenuScreen(
+                        producttype: product.type,
+                      ), /////////////////////
+                    ),
+                  );
+                },
+                child: ProductCard(
+                  product: product,
+                  type: product.type,
+                ),
+              );
+            }),
+          ],
+        );
+      }),
     );
   }
 }

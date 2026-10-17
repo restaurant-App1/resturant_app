@@ -1,9 +1,7 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:restorant/screens/admin-screen.dart';
-import 'package:restorant/screens/home_page_screen.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:restorant/widgets/InkwellLogIn.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -25,19 +23,6 @@ class _LoginScreenState extends State<LoginScreen>
       vsync: this,
       duration: const Duration(milliseconds: 200),
     );
-  }
-
-  @override
-  void dispose() {
-    _buttonController.dispose();
-    emailController.dispose();
-    passwordController.dispose();
-    super.dispose();
-  }
-
-  bool isValidEmail(String email) {
-    final RegExp emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-    return emailRegex.hasMatch(email);
   }
 
   @override
@@ -210,75 +195,9 @@ class _LoginScreenState extends State<LoginScreen>
                             elevation: 8,
                             borderRadius: BorderRadius.circular(30),
                             color: Colors.white,
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(30),
-                              onTapDown: (_) => _buttonController.forward(),
-                              onTapUp: (_) => _buttonController.reverse(),
-                              onTapCancel: () => _buttonController.reverse(),
-                              onTap: () async {
-                                String enteredEmail =
-                                    emailController.text.trim();
-                                String enteredPassword =
-                                    passwordController.text.trim();
-
-                                if (!isValidEmail(enteredEmail)) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                        content: Text(
-                                            "Please enter a valid email.")),
-                                  );
-                                  return;
-                                }
-
-                                if (enteredPassword.isEmpty) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                        content:
-                                            Text("Password cannot be empty.")),
-                                  );
-                                  return;
-                                }
-                                final prefs =
-                                    await SharedPreferences.getInstance();
-                                await prefs.setString('email', enteredEmail);
-
-                                if (enteredEmail == "admin@restaurant.com" &&
-                                    enteredPassword == "admin123") {
-                                  Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) =>
-                                            const AdminScreen()),
-                                  );
-                                } else {
-                                  Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) =>
-                                            const HomePageScreen()),
-                                  );
-                                }
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                    vertical: 16, horizontal: 40),
-                                child: const Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      "Login",
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                        color: Color(0xFF4A90E2),
-                                      ),
-                                    ),
-                                    SizedBox(width: 8),
-                                    Icon(Icons.arrow_forward,
-                                        color: Color(0xFF4A90E2)),
-                                  ],
-                                ),
-                              ),
+                            child: Inkwelllogin(
+                              emailController: emailController,
+                              passwordController: passwordController,
                             ),
                           ),
                         );

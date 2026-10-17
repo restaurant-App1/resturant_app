@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:restorant/models/menu_of_product.dart';
-import 'package:restorant/screens/menu_screen.dart';
+import 'package:restorant/widgets/item_card.dart';
 import 'package:restorant/widgets/textFeld_button.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -40,19 +40,11 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
             Padding(
               padding: const EdgeInsets.only(top: 5, left: 10, right: 10),
-              child: TextField(
-                autofocus: true,
-                onChanged: (value) {
-                  setState(() {
-                    searchText = value;
-                  });
-                },
-                decoration: InputDecoration(
-                    hintText: 'Search ...',
-                    prefixIcon: const Icon(Icons.search),
-                    border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(20))),
-              ),
+              child: textfeldButton(onChangeds: (value) {
+                setState(() {
+                  searchText = value;
+                });
+              }),
             ),
             const SizedBox(
               height: 10,
@@ -66,7 +58,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       ),
                     )
                   : filteredMenus.isEmpty
-                      ? Center(
+                      ? const Center(
                           child: Text(
                             'No products found',
                             style: TextStyle(
@@ -79,53 +71,9 @@ class _SearchScreenState extends State<SearchScreen> {
                           itemCount: filteredMenus.length,
                           itemBuilder: (context, index) {
                             final menu = filteredMenus[index];
-                            return Card(
-                              color: const Color.fromARGB(
-                                255,
-                                237,
-                                237,
-                                223,
-                              ),
-                              child: InkWell(
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => MenuScreen(
-                                          producttype: menu.type,
-                                          productId: menu.id),
-                                    ),
-                                  );
-                                },
-                                child: ListTile(
-                                  leading: Image.asset(
-                                    menu.imageUrl,
-                                    width: 60,
-                                    height: 60,
-                                    fit: BoxFit.contain,
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return const Icon(
-                                        Icons.image_not_supported,
-                                        size: 50,
-                                        color: Colors.grey,
-                                      );
-                                    },
-                                  ),
-                                  title: Text(
-                                    menu.name,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  subtitle: Text(
-                                    menu.description,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  trailing: Text(
-                                      '\$${menu.price.toStringAsFixed(2)}'),
-                                ),
-                              ),
+                            return ItemCard(
+                              producttype: menu.type,
+                              productId: menu.id,
                             );
                           }),
             )
