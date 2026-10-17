@@ -64,7 +64,7 @@ class _HomePageScreenState extends State<HomePageScreen> {
                           minHeight: 16,
                         ),
                         child: Text(
-                          '${(state as BasketState).itemCount}',
+                          '${(state).itemCount}',
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 10,

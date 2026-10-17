@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restorant/Bloc/favourite/favourite_bloc.dart';
 import 'package:restorant/Bloc/favourite/favourite_event.dart';
 import 'package:restorant/Bloc/favourite/favourite_state.dart';
+import 'package:restorant/models/product.dart';
+import 'package:restorant/widgets/favouriteScreenAppBar.dart';
 
 class FavouritesScreen extends StatelessWidget {
   const FavouritesScreen({super.key});
@@ -13,41 +15,7 @@ class FavouritesScreen extends StatelessWidget {
       builder: (BuildContext context, FavouriteState state) {
         final favourites = (state as FavouriteLoaded).favourites;
         return Scaffold(
-          appBar: AppBar(
-            title: const Text('My Favourites'),
-            actions: [
-              if (favourites.isNotEmpty)
-                IconButton(
-                  icon: const Icon(Icons.delete_sweep),
-                  onPressed: () {
-                    showDialog(
-                      context: context,
-                      builder: (context) => AlertDialog(
-                        title: const Text('Clear All?'),
-                        content: const Text(
-                            'Are you sure you want to remove all favourites?'),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(context),
-                            child: const Text('Cancel'),
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              context.read<FavouriteBloc>().add(
-                                    ClearFavourites(),
-                                  );
-                              Navigator.pop(context);
-                            },
-                            child: const Text('Clear',
-                                style: TextStyle(color: Colors.red)),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-            ],
-          ),
+          appBar: favouriteScreenAppBar(favourites: favourites),
           backgroundColor: const Color(0xFFF9F9F9),
           body: favourites.isEmpty
               ? const Center(

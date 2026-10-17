@@ -40,7 +40,7 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
             Padding(
               padding: const EdgeInsets.only(top: 5, left: 10, right: 10),
-              child: textfeld_button(onChangeds: (value) {
+              child: textfeldButton(onChangeds: (value) {
                 setState(() {
                   searchText = value;
                 });
