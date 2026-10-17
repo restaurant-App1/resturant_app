@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:restorant/Bloc/favourite/favourite_bloc.dart';
 import 'package:restorant/Bloc/favourite/favourite_event.dart';
 import 'package:restorant/Bloc/favourite/favourite_state.dart';
-import 'package:restorant/models/product.dart';
 import 'package:restorant/widgets/favouriteScreenAppBar.dart';
 
 class FavouritesScreen extends StatelessWidget {
